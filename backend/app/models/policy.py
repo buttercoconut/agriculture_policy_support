@@ -28,15 +28,3 @@ class Policy(PolicyBase):
 
     class Config:
         orm_mode = True
-
-# Data model for simulation input
-class SimulationInput(BaseModel):
-    policy_id: int
-    scenario: dict = Field(..., example={"budget_increase": 0.1, "land_use_change": 0.05})
-
-# Simulation result
-class SimulationResult(BaseModel):
-    policy_id: int
-    scenario: dict
-    predicted_effect: float
-    confidence_interval: List[float]
